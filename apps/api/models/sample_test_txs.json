@@ -1,0 +1,181 @@
+{
+  "top_flagged_test_txs": [
+    {
+      "tx_id": "115723284",
+      "node_idx": 151830,
+      "time_step": 38,
+      "true_label": "illicit",
+      "predicted_prob": 0.999
+    },
+    {
+      "tx_id": "68986317",
+      "node_idx": 138348,
+      "time_step": 35,
+      "true_label": "illicit",
+      "predicted_prob": 0.999
+    },
+    {
+      "tx_id": "70335036",
+      "node_idx": 139882,
+      "time_step": 35,
+      "true_label": "illicit",
+      "predicted_prob": 0.999
+    },
+    {
+      "tx_id": "73003348",
+      "node_idx": 172149,
+      "time_step": 42,
+      "true_label": "illicit",
+      "predicted_prob": 0.999
+    },
+    {
+      "tx_id": "68952830",
+      "node_idx": 136917,
+      "time_step": 35,
+      "true_label": "illicit",
+      "predicted_prob": 0.999
+    },
+    {
+      "tx_id": "71989346",
+      "node_idx": 168438,
+      "time_step": 42,
+      "true_label": "illicit",
+      "predicted_prob": 0.999
+    },
+    {
+      "tx_id": "71989674",
+      "node_idx": 167322,
+      "time_step": 42,
+      "true_label": "illicit",
+      "predicted_prob": 0.999
+    },
+    {
+      "tx_id": "71988756",
+      "node_idx": 167404,
+      "time_step": 42,
+      "true_label": "illicit",
+      "predicted_prob": 0.999
+    },
+    {
+      "tx_id": "68990207",
+      "node_idx": 137831,
+      "time_step": 35,
+      "true_label": "illicit",
+      "predicted_prob": 0.999
+    },
+    {
+      "tx_id": "96261684",
+      "node_idx": 159578,
+      "time_step": 40,
+      "true_label": "illicit",
+      "predicted_prob": 0.999
+    },
+    {
+      "tx_id": "70361269",
+      "node_idx": 136391,
+      "time_step": 35,
+      "true_label": "illicit",
+      "predicted_prob": 0.999
+    },
+    {
+      "tx_id": "68988797",
+      "node_idx": 139500,
+      "time_step": 35,
+      "true_label": "illicit",
+      "predicted_prob": 0.999
+    },
+    {
+      "tx_id": "12777192",
+      "node_idx": 166719,
+      "time_step": 41,
+      "true_label": "illicit",
+      "predicted_prob": 0.999
+    },
+    {
+      "tx_id": "71989979",
+      "node_idx": 168598,
+      "time_step": 42,
+      "true_label": "illicit",
+      "predicted_prob": 0.999
+    },
+    {
+      "tx_id": "115723008",
+      "node_idx": 152525,
+      "time_step": 38,
+      "true_label": "illicit",
+      "predicted_prob": 0.999
+    }
+  ],
+  "sample_licit_test_txs": [
+    {
+      "tx_id": "54886129",
+      "node_idx": 136437,
+      "time_step": 35,
+      "true_label": "licit",
+      "predicted_prob": 0.001
+    },
+    {
+      "tx_id": "128417783",
+      "node_idx": 203371,
+      "time_step": 49,
+      "true_label": "licit",
+      "predicted_prob": 0.001
+    },
+    {
+      "tx_id": "29234681",
+      "node_idx": 150445,
+      "time_step": 37,
+      "true_label": "licit",
+      "predicted_prob": 0.001
+    },
+    {
+      "tx_id": "29253866",
+      "node_idx": 150468,
+      "time_step": 37,
+      "true_label": "licit",
+      "predicted_prob": 0.001
+    },
+    {
+      "tx_id": "105588420",
+      "node_idx": 180812,
+      "time_step": 44,
+      "true_label": "licit",
+      "predicted_prob": 0.001
+    },
+    {
+      "tx_id": "55121162",
+      "node_idx": 136364,
+      "time_step": 35,
+      "true_label": "licit",
+      "predicted_prob": 0.001
+    },
+    {
+      "tx_id": "149556040",
+      "node_idx": 156205,
+      "time_step": 39,
+      "true_label": "licit",
+      "predicted_prob": 0.001
+    },
+    {
+      "tx_id": "43396863",
+      "node_idx": 136420,
+      "time_step": 35,
+      "true_label": "licit",
+      "predicted_prob": 0.001
+    },
+    {
+      "tx_id": "70449777",
+      "node_idx": 136353,
+      "time_step": 35,
+      "true_label": "licit",
+      "predicted_prob": 0.001
+    },
+    {
+      "tx_id": "70371756",
+      "node_idx": 136421,
+      "time_step": 35,
+      "true_label": "licit",
+      "predicted_prob": 0.001
+    }
+  ]
+}

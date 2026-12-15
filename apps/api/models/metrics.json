@@ -1,0 +1,137 @@
+{
+  "dataset": "EllipticBitcoinDataset (PyTorch Geometric)",
+  "trained_at": "2026-12-23T08:23:32.478153+00:00",
+  "device": "NVIDIA GeForce RTX 2050",
+  "torch_version": "2.6.0+cu124",
+  "num_nodes": 203769,
+  "num_edges": 234355,
+  "bidirectional_mp_edges": 468710,
+  "num_features": 165,
+  "splits": {
+    "train": {
+      "steps": "1-30",
+      "nodes": 26905,
+      "illicit": 2954,
+      "licit": 23951
+    },
+    "val": {
+      "steps": "31-34",
+      "nodes": 2989,
+      "illicit": 508,
+      "licit": 2481
+    },
+    "test": {
+      "steps": "35-49",
+      "nodes": 16670,
+      "illicit": 1083,
+      "licit": 15587
+    }
+  },
+  "champion_gnn": "gat",
+  "models": {
+    "tabular_hgb": {
+      "model_type": "tabular_hgb",
+      "train_seconds": 1.92,
+      "test_inference_ms": 123.56,
+      "test_raw": {
+        "pr_auc": 0.7905,
+        "roc_auc": 0.9262,
+        "f1": 0.6393,
+        "precision": 0.5582,
+        "recall": 0.7479,
+        "precision_at_100": 1.0,
+        "recall_at_100": 0.0923,
+        "brier_score": 0.0423,
+        "threshold": 0.5
+      },
+      "test_calibrated": {
+        "pr_auc": 0.7725,
+        "roc_auc": 0.895,
+        "f1": 0.757,
+        "precision": 0.7888,
+        "recall": 0.7276,
+        "precision_at_100": 1.0,
+        "recall_at_100": 0.0923,
+        "brier_score": 0.0251,
+        "threshold": 0.34
+      }
+    },
+    "graphsage": {
+      "model_type": "graphsage",
+      "best_epoch": 95,
+      "pos_weight": 2.847,
+      "train_seconds": 21.33,
+      "full_graph_inference_ms": 73.3,
+      "val_pr_auc": 0.9194,
+      "test_raw": {
+        "pr_auc": 0.6348,
+        "roc_auc": 0.9073,
+        "f1": 0.5427,
+        "precision": 0.4648,
+        "recall": 0.6519,
+        "precision_at_100": 1.0,
+        "recall_at_100": 0.0923,
+        "brier_score": 0.0582,
+        "threshold": 0.5
+      },
+      "test_calibrated": {
+        "pr_auc": 0.6052,
+        "roc_auc": 0.9061,
+        "f1": 0.5589,
+        "precision": 0.4978,
+        "recall": 0.6371,
+        "precision_at_100": 0.99,
+        "recall_at_100": 0.0914,
+        "brier_score": 0.0443,
+        "threshold": 0.34
+      }
+    },
+    "gat": {
+      "model_type": "gat",
+      "best_epoch": 195,
+      "pos_weight": 2.847,
+      "train_seconds": 87.78,
+      "full_graph_inference_ms": 108.45,
+      "val_pr_auc": 0.9222,
+      "test_raw": {
+        "pr_auc": 0.6243,
+        "roc_auc": 0.9015,
+        "f1": 0.5485,
+        "precision": 0.4848,
+        "recall": 0.6316,
+        "precision_at_100": 0.97,
+        "recall_at_100": 0.0896,
+        "brier_score": 0.0534,
+        "threshold": 0.5
+      },
+      "test_calibrated": {
+        "pr_auc": 0.6099,
+        "roc_auc": 0.8998,
+        "f1": 0.6133,
+        "precision": 0.6744,
+        "recall": 0.5623,
+        "precision_at_100": 0.98,
+        "recall_at_100": 0.0905,
+        "brier_score": 0.0408,
+        "threshold": 0.41
+      }
+    },
+    "hybrid_fusion": {
+      "model_type": "hybrid_hgb_gat",
+      "gnn_weight": 0.05,
+      "tabular_weight": 0.95,
+      "val_pr_auc": 0.993,
+      "test_calibrated": {
+        "pr_auc": 0.7875,
+        "roc_auc": 0.9241,
+        "f1": 0.7565,
+        "precision": 0.7866,
+        "recall": 0.7285,
+        "precision_at_100": 1.0,
+        "recall_at_100": 0.0923,
+        "brier_score": 0.0246,
+        "threshold": 0.35
+      }
+    }
+  }
+}
