@@ -1,343 +1,236 @@
 <div align="center">
 
-# FraudGraph AI
+# AegisGraph
 
-### Enterprise Financial Crime Intelligence · Graph Machine Learning · Multi-Agent Investigation · Explainable AI
+### Autonomous GraphRAG & GNN Fraud Triage Agent
 
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=for-the-badge)](https://opensource.org/licenses/Apache-2.0)
-[![CI/CD Pipeline](https://img.shields.io/badge/CI%2FCD-Passing-10B981?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/fraudgraph-ai/fraudgraph/actions)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-1.0-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![React 18](https://img.shields.io/badge/React-18.3-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org/)
-[![Tests](https://img.shields.io/badge/Tests-58%2F58_Passing-10B981?style=for-the-badge&logo=pytest&logoColor=white)](./apps/api/tests)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](./LICENSE)
+[![Python 3.10](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch Geometric](https://img.shields.io/badge/PyTorch_Geometric-2.8.1-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch-geometric.readthedocs.io/)
+[![Neo4j AuraDB](https://img.shields.io/badge/Neo4j-AuraDB_GraphRAG-008CC1?logo=neo4j&logoColor=white)](https://neo4j.com/)
+[![LangGraph](https://img.shields.io/badge/LangGraph-Multi--Agent-1C3C3C)](https://www.langchain.com/langgraph)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React 18](https://img.shields.io/badge/React-18.3_&_Cytoscape-61DAFB?logo=react&logoColor=black)](https://reactjs.org/)
+[![Tests](https://img.shields.io/badge/Tests-62%2F62_Passing-10B981)](./apps/api/tests)
 
-<p align="center">
-  <b>A graph-native, multi-agent financial crime intelligence platform engineered to bridge statistical machine learning, temporal graph neural networks, and 36 autonomous specialist investigator roles into human-auditable, evidence-grounded forensic case dossiers.</b>
-</p>
+**An end-to-end financial crime intelligence system combining temporal Graph Neural Networks (PyTorch Geometric), Neo4j AuraDB GraphRAG, Hugging Face semantic embeddings, read-only SQL analytics, and a LangGraph multi-step triage agent with adversarial critic verification.**
 
-[Key Capabilities](#key-capabilities) • [System Architecture](#system-architecture) • [36 Specialist Agents](#36-specialist-agent-roles) • [Empirical Benchmarks](#empirical-benchmark-matrix) • [Quick Start](#quick-start) • [Docker Deployment](#docker-compose-deployment) • [Research & Roadmap](#research-questions--roadmap)
-
----
+[Architecture](#architecture) · [Verified Benchmarks](#verified-benchmarks) · [Quick Start](#quick-start) · [Live Agent Example](#live-agent-triage-example) · [API Endpoints](#key-api-endpoints)
 
 </div>
 
-## Executive Overview
+---
 
-Conventional Anti-Money Laundering (AML) and anti-fraud engines typically compute an opaque risk probability (e.g., `fraud_probability = 0.93`) without verifiable proof chains. This forces compliance officers and fraud investigators to spend hours manually querying relational tables, reconstructing transaction timelines, and reviewing thousands of false positives.
+## Why AegisGraph?
 
-**FraudGraph AI** transforms financial crime investigation by unifying:
-1. **Graph Neural Networks (PyG / GAT / GraphSAGE) & Tabular ML (LightGBM):** Extracts deep relational embeddings and behavioral signals from dynamic transaction networks.
-2. **Multi-Agent Critical Investigation (36 Specialist Roles):** Employs dynamic task decomposition, adversary devil's advocates (counter-hypotheses), and proof grounding to evaluate competing explanations.
-3. **Cryptographic Proof Vault & Explainable Altgraphs:** Formulates structured, cited forensic dossiers grounded in append-only SHA-256 Merkle hash chains, eliminating AI hallucinations and ensuring regulatory transparency.
+Opaque fraud scores (e.g., `risk = 0.99`) do not give compliance teams auditable proof. **AegisGraph** bridges graph machine learning and grounded multi-agent investigation:
+
+1. **Temporal Graph ML Risk Scoring (`PyTorch Geometric`):** Trains and compares `GraphSAGE`, multi-head `GAT`, tabular `HistGradientBoostingClassifier`, and a calibrated **Hybrid Fusion** ensemble on the real **Elliptic Bitcoin** transaction graph (`203,769` nodes, strict temporal split, zero data leakage).
+2. **GraphRAG Knowledge Layer (`Neo4j AuraDB` + `Hugging Face`):** Indexes high-signal transaction subgraphs in Neo4j AuraDB for multi-hop Cypher fraud-ring queries alongside `sentence-transformers/all-MiniLM-L6-v2` (384-dim) typology playbook embeddings in a native Neo4j vector index.
+3. **Read-Only SQL Analytics (`SQLite`):** Persists all `203,769` scored transactions and `234,355` directed edges behind a validated read-only SQL guardrail (`SELECT`/`WITH` only; blocks mutating keywords and multi-statement queries).
+4. **Autonomous LangGraph Triage Agent (`Gemini` + Tool Calling):** Runs a bounded `StateGraph` (`supervisor -> investigator <-> tools -> critic_verifier -> report_composer -> END`) that calls all four live engines, runs a Devil's Advocate counter-hypothesis + anti-hallucination citation check, and anchors the final dossier with a SHA-256 hash.
+5. **Interactive Workbench (`React 18` + `Cytoscape.js`):** 12-module compliance UI with graph exploration, alert triage, live SSE investigation streaming, evidence vault, and regulatory export.
 
 ---
 
-## Key Capabilities
-
-```
-+----------------------------------------------------------------------------------------------------+
-| 01. COMMAND CENTER         Executive telemetry, risk exposure (TRY, BTC, USD), alert trends        |
-| 02. GRAPH EXPLORER         Interactive Cytoscape.js canvas, PageRank, Johnson cycle loops, halos  |
-| 03. INVESTIGATION WORKBENCH 3-pane forensic desk, 6-stage lifecycle tracker, hypothesis evaluator  |
-| 04. AGENT OPERATIONS       Live DAG orchestration pipeline, 36 specialist agents, token budgets    |
-| 05. ALERT INTELLIGENCE     Automated multi-model anomaly triage, SLA timers, single-click escalate |
-| 06. TRANSACTION INTELLIGENCE High-throughput stream auditor, layering/smurfing/peel-chain filters  |
-| 07. EVIDENCE CENTER        Forensic artifact vault, SHA-256 proof chains, exportable JSON manifest |
-| 08. RISK ANALYTICS         Interactive decision threshold tuning, PR-AUC 0.912, Brier score 0.042  |
-| 09. MODEL INTELLIGENCE     Registry for LightGBM, GraphSAGE, GAT, SHAP feature drivers, PSI drift  |
-| 10. DATASET REGISTRY       Multi-dataset adapters: IBM AMLSim, Elliptic++ Bitcoin, TransXion AML   |
-| 11. COMPLIANCE & AUDIT     Immutable Merkle audit log, PII redaction guard, MASAK/FinCEN alignment |
-| 12. SYSTEM ADMINISTRATION  Neo4j connection pool, Postgres WAL, Celery queues, LLM circuit breaker |
-+----------------------------------------------------------------------------------------------------+
-```
-
----
-
-## System Architecture
-
-FraudGraph AI is architected as an auditable six-layer modular intelligence system:
+## Architecture
 
 ```mermaid
 flowchart TD
-    subgraph L1["01 · Ingestion Layer"]
-        D1["IBM AMLSim (500K Synthetic Nodes)"]
-        D2["Elliptic++ (203K Bitcoin Graph)"]
-        D3["TransXion (Realistic Agentic AML)"]
-        Kafka["Streaming Event Gate (event_time != ingested_at)"]
+    UI["React 18 + Cytoscape.js Workbench (:3000)"] --> API["FastAPI REST + SSE Backend (:8000)"]
+
+    subgraph ML["1. Temporal Graph ML (PyTorch 2.6 + CUDA)"]
+        Data["EllipticBitcoinDataset (203,769 nodes / 234,355 edges)"]
+        GNN["GraphSAGE + 4-Head GAT (PyG)"]
+        HGB["Tabular HistGradientBoosting + Isotonic Calibration"]
+        Grad["Input x Gradient Feature Attribution"]
+        Data --> GNN & HGB
+        GNN & HGB --> Grad
     end
 
-    subgraph L2["02 · Temporal Graph & Feature Store"]
-        Neo["Neo4j Enterprise Graph Engine (Read Replica)"]
-        Builder["Temporal Graph Builder (Causal Windows)"]
-        Store["Relational Canonical Event Ledger (Postgres 16)"]
+    subgraph GRAG["2. GraphRAG & Analytics Stores"]
+        Neo["Neo4j AuraDB (6,000 tx nodes / 6,972 :SENT_TO edges)"]
+        Vec["HF all-MiniLM-L6-v2 (384-dim Vector Index)"]
+        SQL["SQLite Read-Only Store (203,769 scored rows)"]
     end
 
-    subgraph L3["03 · Detection & ML Risk Intelligence"]
-        R0["C15 Rule Evaluator (FATF / MASAK Thresholds)"]
-        R1["C16 Tabular LightGBM (SHAP Tree Values)"]
-        R2["C17 GNN Scorer (Inductive GraphSAGE + GAT Attention)"]
-        R3["C19 Risk Fusion (Isotonic Platt Scaling Calibration)"]
+    subgraph Agent["3. LangGraph Multi-Step Triage Agent"]
+        Sup["A-01 Supervisor"] --> Inv["Investigator (Gemini Tool Calling)"]
+        Inv <--> Tools["Live Tools: GNN / Cypher / SQL / Vector RAG"]
+        Inv --> Critic["E-26 Risk Critic & E-25 Evidence Verifier"]
+        Critic --> Rep["F-31 Composer -> SHA-256 Evidence Vault"]
     end
 
-    subgraph L4["04 · Agentic Investigation Engine (LangGraph)"]
-        A01["A01 Global Supervisor"] --> A02["A02 Task Decomposer"]
-        A02 --> A04["A04 Routing Optimizer (Cost & Policy Guard)"]
-        A04 --> Specs["Specialist Pools (B07-B14 & C15-C21)"]
-        Specs --> D23["D23 Evidence Verifier (Hash Cross-Reference)"]
-        D23 --> D25["D25 Counter-Hypothesis Agent (Devil's Advocate)"]
-        D25 --> F33["F33 Case Report Composer"]
-    end
-
-    subgraph L5["05 · Case Management & Cryptographic Audit"]
-        Vault["SHA-256 Merkle Provenance Hash Chain"]
-        HITL["Human-in-the-Loop Analyst Gate (No Auto-Freeze)"]
-    end
-
-    subgraph L6["06 · Forensic Workbench (React 18 + Cytoscape)"]
-        UI["Real-Time Financial Crime Investigation Console"]
-    end
-
-    L1 --> L2
-    L2 --> L3
-    L3 --> L4
-    L4 --> L5
-    L5 --> L6
+    API --> ML & GRAG & Agent
+    Tools --> ML & GRAG
 ```
 
 ---
 
-## 36 Specialist Agent Roles
+## Verified Benchmarks
 
-FraudGraph AI features 36 strictly typed specialist agent contracts across 6 functional domains. Every agent operates under constrained tool allowlists, budget boundaries, and verifiable input/output contracts.
+Every metric below is **actually measured** on the held-out future test split of **`EllipticBitcoinDataset`** and saved in [`apps/api/models/metrics.json`](./apps/api/models/metrics.json).
 
-<details>
-<summary><b>Group A — Orchestration and Case Management (6 Agents)</b></summary>
+### Dataset & Strict Temporal Split
+- **Total graph:** `203,769` Bitcoin transactions, `234,355` directed edges (`468,710` bidirectional within-timestep message-passing edges), `165` node features (`93` local + `72` 1-hop aggregated neighbor features).
+- **Zero temporal leakage verified:** `0` cross-timestep edges.
+- **Labels:** `42,019` licit (`0`), `4,545` illicit (`1`), `157,205` unknown (`2`, kept for message passing only).
+- **Split:**
+  - Train (steps `1–30`): `26,905` labeled (`2,954` illicit / `23,951` licit)
+  - Validation (steps `31–34`): `2,989` labeled (`508` illicit / `2,481` licit) — used for early stopping, isotonic calibration, threshold tuning, and fusion weight selection
+  - Test (steps `35–49`): `16,670` labeled (`1,083` illicit / `15,587` licit)
 
-| ID | Name | Role | Primary Allowed Tools | Output Contract |
-| :---: | :--- | :--- | :--- | :--- |
-| **A01** | Global Supervisor | Root Coordinator | `plan_evaluator`, `agent_dispatcher`, `budget_guard` | `InvestigationRoadmap` |
-| **A02** | Task Decomposer | Hierarchical Partitioning | `dag_builder`, `dependency_analyzer` | `AtomicTaskList[]` |
-| **A03** | Investigation Planner | Evidence Strategy | `typology_matcher`, `evidence_graph_matrix` | `PrioritizedPlan` |
-| **A04** | Routing Optimizer | Dynamic Dispatcher | `cost_model_evaluator`, `latency_budget_checker` | `AgentRoutingTable` |
-| **A05** | Budget Controller | Cost & Token Enforcer | `token_tracker`, `circuit_breaker` ($1.50 cap) | `BudgetAuthorizationStatus` |
-| **A06** | Case Lifecycle Agent | State Transition Manager | `postgres_case_repo`, `audit_sign` | `NewCaseState` |
+### Held-Out Test Results (steps `35–49`, NVIDIA GeForce RTX 2050)
 
-</details>
+**Calibrated (Isotonic Regression fitted strictly on val steps `31–34`):**
 
-<details>
-<summary><b>Group B — Transaction and Graph Intelligence (8 Agents)</b></summary>
+| Model | Val PR-AUC | Test PR-AUC | ROC-AUC | F1 | Precision | Recall | P@100 | R@100 | Brier | Threshold |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Tabular HGB** (features only) | — | `0.7725` | `0.8950` | **`0.7570`** | **`0.7888`** | `0.7276` | **`1.0000`** | `0.0923` | `0.0251` | `0.34` |
+| **GraphSAGE 2-Layer (PyG)** | `0.9194` | `0.6052` | `0.9061` | `0.5589` | `0.4978` | `0.6371` | `0.9900` | `0.0914` | `0.0443` | `0.34` |
+| **GAT 2-Layer, 4-Head (PyG)** | `0.9222` | `0.6099` | `0.8998` | `0.6133` | `0.6744` | `0.5623` | `0.9800` | `0.0905` | `0.0408` | `0.41` |
+| **Hybrid Fusion (`0.95*HGB + 0.05*GAT`)** | **`0.9930`** | **`0.7875`** | **`0.9241`** | `0.7565` | `0.7866` | **`0.7285`** | **`1.0000`** | **`0.0923`** | **`0.0246`** | `0.35` |
 
-| ID | Name | Role | Primary Allowed Tools | Output Contract |
-| :---: | :--- | :--- | :--- | :--- |
-| **B07** | Transaction Analyst | Flow Inspector | `read_tx_ledger`, `velocity_calculator` | `TransactionAnomalySummary` |
-| **B08** | Account Behavior Analyst | Baseline Deviation | `profile_feature_store`, `historical_quantile_calc` | `BehaviorDeviationVector` |
-| **B09** | Temporal Pattern Analyst | Time-Series Miner | `fourier_periodicity`, `burst_detector` | `TemporalClusteringReport` |
-| **B10** | Graph Structure Analyst | Centrality Miner | `neo4j_readonly_cypher`, `pagerank_calc` | `SubgraphTopologyMetrics` |
-| **B11** | Community Detection Agent | Cluster Partitioner | `louvain_clustering`, `weakly_connected_components`| `ClusterPartitionMap` |
-| **B12** | Circular Flow Analyst | Loop & Cycle Detector | `johnson_cycles_finder`, `fund_conservation_check` | `DetectedCyclesList` |
-| **B13** | Multi-Hop Flow Analyst | Layering Tracer | `shortest_path_dijkstra`, `flow_conservation_tracer`| `MultiHopChains` |
-| **B14** | Entity Resolution Agent | Deduplication & Aliases | `fuzzy_string_matcher`, `ip_device_matcher` | `MergedEntityClusters` |
+**Raw (Pre-Calibration, `threshold = 0.50`):**
 
-</details>
+| Model | Test PR-AUC | ROC-AUC | F1 | Precision | Recall | P@100 | Brier |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Tabular HGB** | `0.7905` | `0.9262` | `0.6393` | `0.5582` | `0.7479` | `1.0000` | `0.0423` |
+| **GraphSAGE 2-Layer (PyG)** | `0.6348` | `0.9073` | `0.5427` | `0.4648` | `0.6519` | `1.0000` | `0.0582` |
+| **GAT 2-Layer, 4-Head (PyG)** | `0.6243` | `0.9015` | `0.5485` | `0.4848` | `0.6316` | `0.9700` | `0.0534` |
 
-<details>
-<summary><b>Group C — Machine Learning and Risk (7 Agents)</b></summary>
+> **Key engineering findings:**
+> - **Isotonic calibration** sharply reduced Brier error across all three models (HGB `0.0423 -> 0.0251`, GraphSAGE `0.0582 -> 0.0443`, GAT `0.0534 -> 0.0408`) and lifted thresholded F1 (HGB `+11.8 pts`, GAT `+6.5 pts`). Because isotonic regression is a step function, probability ties slightly lower calibrated PR-AUC relative to raw ranking scores while delivering much better probability calibration and F1.
+> - **Distribution shift on Elliptic:** GNNs reach `0.9194–0.9222` val PR-AUC (steps `31–34`) and drop to `0.6052–0.6099` on future steps `35–49`, while the **Hybrid Fusion** model achieves the best overall **ROC-AUC (`0.9241`)**, **P@100 (`1.0000`)**, **calibrated PR-AUC (`0.7875`)**, and **Brier score (`0.0246`)**.
 
-| ID | Name | Role | Primary Allowed Tools | Output Contract |
-| :---: | :--- | :--- | :--- | :--- |
-| **C15** | Rule Evaluation Agent | Rule Engine | `aml_ruleset_runner` | `TriggeredRules[]` |
-| **C16** | Tabular ML Analyst | LightGBM Inference | `lightgbm_infer`, `shap_values_calc` | `RiskProbability & SHAP` |
-| **C17** | GNN Analyst | Graph Neural Scorer | `graphsage_torch_infer`, `gat_attention_weights` | `GraphEmbedding & Risk` |
-| **C18** | Anomaly Analyst | Outlier Scorer | `isolation_forest`, `autoencoder_reconstruction` | `AnomalyScore` |
-| **C19** | Risk Fusion Agent | Signal Calibrator | `isotonic_calibrator`, `platt_scaler`, `bayesian_fusion`| `CalibratedRiskScore` |
-| **C20** | Uncertainty Analyst | Epistemic Uncertainty | `conformal_prediction_set`, `mc_dropout` | `AbstainRecommendation` |
-| **C21** | Drift Detection Agent | Drift Monitor | `population_stability_index`, `ks_test` | `DriftMetrics & RetrainAlert` |
+### Ablation: Directed vs Bidirectional Within-Timestep Edges
 
-</details>
+| Model | Directed Test PR-AUC | Bidirectional Test PR-AUC | Gain |
+| :--- | :---: | :---: | :---: |
+| **GraphSAGE (PyG)** | `0.5274` | **`0.6052`** | **`+7.78 pts`** |
+| **GAT 4-Head (PyG)** | `0.5638` | **`0.6099`** | **`+4.61 pts`** |
 
-<details>
-<summary><b>Group D — Evidence and Critical Investigation (7 Agents)</b></summary>
+### Training & Inference Speed (RTX 2050, 4 GB VRAM)
 
-| ID | Name | Role | Primary Allowed Tools | Output Contract |
-| :---: | :--- | :--- | :--- | :--- |
-| **D22** | Evidence Collector | Artifact Harvester | `hash_sha256`, `subgraph_snapshot_serializer` | `EvidenceRecord (EV-*)` |
-| **D23** | Evidence Verifier | Grounding Validator | `evidence_claim_crossref`, `source_hash_auditor` | `VerificationStatus` |
-| **D24** | Hypothesis Generator | Theory Formulation | `typology_kb_retriever`, `scenario_generator` | `CandidateHypotheses[]` |
-| **D25** | Counter-Hypothesis Agent | Devil's Advocate | `business_explanations_kb`, `counter_evidence_finder`| `AlternativeExplanations[]` |
-| **D26** | Contradiction Detector | Inconsistency Finder| `nli_entailment_checker`, `temporal_overlap_validator`| `ContradictionPairs[]` |
-| **D27** | Graph Explanation Agent | Visual Narrative | `gnn_explainer_subgraph`, `cytoscape_json_exporter`| `AuditableExplanationSubgraph`|
-| **D28** | Confidence Reviewer | Final Arbiter | `calibrated_threshold_gate` | `VerdictRecommendation` |
-
-</details>
-
-<details>
-<summary><b>Group E — Compliance and Security (4 Agents)</b></summary>
-
-| ID | Name | Role | Primary Allowed Tools | Output Contract |
-| :---: | :--- | :--- | :--- | :--- |
-| **E29** | Policy Interpreter | Policy Alignor | `policy_handbook_rag` | `ApplicableSOPRules[]` |
-| **E30** | Compliance Review Agent | Checklist Validator | `fincen_masak_checklist_runner` | `ComplianceChecklistStatus` |
-| **E31** | Privacy Guardian | PII Redactor & Tokenizer| `presidio_pii_anonymizer`, `token_hasher` | `AnonymizedDossier` |
-| **E32** | Audit Integrity Agent | Immutable Trace Signer | `merkle_hash_chain`, `trace_signature_validator` | `IntegrityVerificationProof` |
-
-</details>
-
-<details>
-<summary><b>Group F — Reporting and Continuous Learning (4 Agents)</b></summary>
-
-| ID | Name | Role | Primary Allowed Tools | Output Contract |
-| :---: | :--- | :--- | :--- | :--- |
-| **F33** | Case Report Composer | Forensic Dossier Author | `pdf_markdown_generator`, `evidence_citation_linker` | `ExportableCaseDossier` |
-| **F34** | Analyst Assistant | Interactive Q&A Co-Pilot| `case_vector_search`, `cypher_generator_sandboxed` | `GroundingAnswer` |
-| **F35** | Feedback Learning Agent | Disposition Classifier | `disposition_categorizer`, `preference_dataset_writer`| `TrainingPair` |
-| **F36** | Evaluation Agent | Benchmark Evaluator | `ground_truth_comparator`, `precision_recall_scorer` | `BenchmarkReportMatrix` |
-
-</details>
-
-*For full JSON schemas, allowed tool signatures, and failure fallbacks, see [`docs/AGENT_CATALOG.md`](./docs/AGENT_CATALOG.md).*
+| Model | Train Time | Best Epoch | Inference Latency |
+| :--- | :---: | :---: | :---: |
+| **Tabular HGB** | `1.92 s` | — | `123.56 ms` (`16,670` test nodes) |
+| **GraphSAGE (PyG)** | `21.33 s` | `95` | `73.30 ms` (all `203,769` nodes) |
+| **GAT 4-Head (PyG)** | `87.78 s` | `195` | `108.45 ms` (all `203,769` nodes) |
 
 ---
 
-## Empirical Benchmark Matrix
+## Live Agent Triage Example
 
-FraudGraph AI models and baseline heuristics were evaluated across identical temporal train/test splits (50,000 transactions, 2,056 ground-truth fraud instances) using IBM AMLSim and TransXion datasets:
+Real end-to-end LangGraph execution on held-out test transaction **`115723284`** (time step `38/49`, ground-truth label: `illicit`):
 
-| Architecture | Model Family | PR-AUC | Recall@100 | Precision@100 | Brier Calibration | p95 Latency | Status |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Baseline 0** | FATF & Static Rules | `0.480` | `38.0%` | `42.0%` | `0.142` | `18 ms` | Baseline |
-| **Baseline 1** | Tabular LightGBM (Transaction Features) | `0.740` | `68.0%` | `71.0%` | `0.078` | `65 ms` | Production |
-| **Baseline 2** | Inductive GraphSAGE (Relational Embeddings) | `0.820` | `76.0%` | `79.0%` | `0.058` | `340 ms` | Production |
-| **Candidate 3**| Graph Attention Network (GAT Multi-Head) | `0.850` | `80.0%` | `83.0%` | `0.051` | `480 ms` | Candidate |
-| **Production 4**| **Multi-Modal Ensemble Fusion (GNN + LightGBM)** | **`0.912`** | **`86.4%`** | **`88.0%`** | **`0.042`** | `520 ms` | **Flagship** |
-
-*All calibration curves utilize Isotonic Regression (Platt Scaling) ensuring predicted probabilities closely match empirical true-fraud frequency.*
+1. **`score_entity_gnn`** -> GAT raw `0.9914`, calibrated hybrid **`0.999`**, Brier **`0.0246`**, top gradient drivers: 1-hop agg features `#49` & `#55`, local features `#53` & `#55`.
+2. **`query_neo4j_fraud_ring`** (3-hop Cypher on Neo4j AuraDB) -> **`41` nodes, `42` edges, `16` high-risk neighbors, `15` known illicit neighbors** (at `limit=40`).
+3. **`run_readonly_sql`** -> Agent issued `SELECT * FROM transactions WHERE tx_id = '115723284';` against the `203,769`-row SQLite database.
+4. **`search_aml_typologies`** (Hugging Face `all-MiniLM-L6-v2` + Neo4j vector index) -> Matched **`TYP-05` (Darknet Market / Mixer Obfuscation)** and **`TYP-03` (Funnel-In / Fan-In Consolidation)**.
+5. **`critic_verifier` (`E-26` / `E-25`)** -> Tested commercial wallet-batching counter-hypothesis, verified cited transaction IDs and metrics against tool outputs (`0` hallucinated citations), and recommended **`ESCALATE_SAR`**.
+6. **`report_composer` (`F-31`)** -> Anchored forensic dossier to the SHA-256 evidence vault (human sign-off required before any regulatory filing).
 
 ---
 
-## Multi-Dataset Support
+## Tech Stack
 
-FraudGraph AI features out-of-the-box reactive switching across three foundational benchmarks:
-
-1. **IBM AMLSim 500K:**
-   - Simulated banking networks (`TRY ₺`) capturing smurfing, layering, rapid fund dispersion, and pass-through mule syndicates.
-2. **Elliptic++ Bitcoin Benchmark:**
-   - Real Bitcoin blockchain graph (`BTC ₿`) tracking UTXO peel chains, Wasabi CoinJoin mixer pools, and OFAC-sanctioned ransomware addresses.
-3. **TransXion Dynamic AML Ecosystem:**
-   - Multi-agent realistic simulation (`USD $`) targeting cross-border trade-based money laundering (TBML), shell companies, and dual-use invoice batching.
+- **Graph ML:** PyTorch `2.6.0+cu124`, PyTorch Geometric `2.8.1` (`SAGEConv`, `GATConv`), `scikit-learn` (`HistGradientBoostingClassifier`, `IsotonicRegression`), `pandas`, `numpy`
+- **GraphRAG & Storage:** Neo4j AuraDB (`neo4j` driver, Cypher, native cosine vector index), Hugging Face `sentence-transformers/all-MiniLM-L6-v2` (384 dims), SQLite (read-only validated store)
+- **Agent Orchestration:** LangGraph `1.2.25`, `langchain-core`, `langchain-google-genai` (`gemini-3.5-flash-lite` / `gemini-3.5-flash`)
+- **Backend & API:** FastAPI, Uvicorn, Pydantic v2, NetworkX, Server-Sent Events (SSE)
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Cytoscape.js, Lucide Icons
+- **Testing:** `pytest` (`43/43` passing), `vitest` (`19/19` passing), Playwright E2E config
 
 ---
 
 ## Quick Start
 
 ### Prerequisites
-- **Node.js** >= 18.0.0 (npm >= 9.0.0)
-- **Python** >= 3.9 (for FastAPI & Graph ML Intelligence Engine)
-- *(Optional)*: Docker & Docker Compose
+- Python `3.10+` (CUDA GPU optional; CPU also works)
+- Node.js `18+` & `npm`
+- Optional for full live GraphRAG & LangGraph: Neo4j AuraDB Free credentials and a Gemini API key
 
-### 1. One-Command Setup & Test Run
-Using the enterprise `Makefile`:
+### 1. Install Dependencies
 ```bash
-git clone https://github.com/fraudgraph-ai/fraudgraph.git
-cd fraudgraph
+# Backend virtualenv
+python -m venv apps/api/.venv
+source apps/api/.venv/bin/activate        # Windows PowerShell: .\apps\api\.venv\Scripts\Activate.ps1
+pip install --upgrade pip
+pip install -r apps/api/requirements.txt
+pip install torch --index-url https://download.pytorch.org/whl/cu124
+pip install torch-geometric scikit-learn pandas numpy joblib neo4j sentence-transformers python-dotenv langgraph langchain-core langchain-google-genai
 
-# Install both frontend npm packages and backend Python venv
-make install
-
-# Execute the complete automated test suite (Pytest + Vitest)
-make test
+# Frontend
+npm install
 ```
-*Executes all 33 automated tests across Python FastAPI endpoints, PageRank centrality, Johnson cycle detection, and dynamic threshold mathematics (100% passing).*
 
-### 2. Launch Unified Development Environment
-Launch both the Python FastAPI intelligence service (`:8000`) and the Vite workbench frontend (`:3000`) with live hot-reloading:
+### 2. Configure Environment
 ```bash
-make dev-all
-```
-- **Investigation Workbench UI:** [`http://localhost:3000`](http://localhost:3000)
-- **FastAPI OpenAPI Swagger Documentation:** [`http://localhost:8000/docs`](http://localhost:8000/docs)
-- **Keyboard shortcut:** Press **`⌘K`** (or `Ctrl+K`) inside the workbench to trigger the Global Command Palette.
-
----
-
-## Docker Compose Deployment
-
-To deploy the complete production-grade containerized environment (Frontend + Neo4j Graph DB + PostgreSQL 16 + Redis 7 + ML Worker):
-
-```bash
-# Copy and adjust environment variables
 cp .env.example .env
-
-# Launch container cluster
-docker compose up -d
+```
+Fill in `.env` with your Neo4j AuraDB and LLM credentials (never commit `.env`):
+```env
+NEO4J_URI="neo4j+s://<your-instance>.databases.neo4j.io"
+NEO4J_USER="neo4j"
+NEO4J_PASSWORD="<your-password>"
+NEO4J_DATABASE="<your-db>"
+GEMINI_API_KEY="<your-gemini-api-key>"
 ```
 
-Verify service health:
+### 3. Train GNN Models & Load GraphRAG Stores
 ```bash
-docker compose ps
+# Downloads EllipticBitcoinDataset, trains HGB + GraphSAGE + GAT, saves checkpoints & metrics.json
+python apps/api/scripts/train_gnn.py
+
+# Scores all 203,769 nodes, seeds SQLite, embeds typologies with HF, and loads Neo4j AuraDB
+python apps/api/scripts/load_stores.py
 ```
 
-| Service | Protocol | Port | Description |
-| :--- | :--- | :--- | :--- |
-| **Web Console** | HTTP | `:3000` | Nginx-served optimized React 18 production build |
-| **Neo4j Enterprise**| Bolt / HTTP | `:7687`, `:7474` | Read-replica graph store with APOC & GDS plugins |
-| **PostgreSQL 16** | TCP / SQL | `:5432` | Canonical event store & cryptographic audit ledger |
-| **Redis 7** | In-Memory | `:6379` | Celery async worker queue & session cache |
+### 4. Run Backend & Frontend
+```bash
+# Terminal 1 — FastAPI (:8000)
+PYTHONPATH=apps/api uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+
+# Terminal 2 — React Workbench (:3000)
+npm run dev
+```
+- **Workbench UI:** `http://localhost:3000`
+- **OpenAPI Docs:** `http://localhost:8000/docs`
+
+### 5. Run Tests
+```bash
+PYTHONPATH=apps/api pytest apps/api/tests/ -v   # 43/43 passing
+npm test -- --run                               # 19/19 passing
+npm run build                                   # TypeScript + Vite production build
+```
 
 ---
 
-## Security, Privacy & Human-in-the-Loop Governance
+## Key API Endpoints
 
-FraudGraph AI is engineered strictly as an **institutional decision support instrument**:
-- **Zero Autonomous Enforcement:** The platform will never automatically freeze accounts, confiscate funds, or dispatch automated SAR filings. All actions require digital sign-off from a certified human analyst.
-- **PII Redaction Pipeline:** `E31 Privacy Guardian` tokenizes and salts national IDs, credit card PANs, and phone numbers before persisting LLM execution traces.
-- **Immutable Cryptographic Hash Chains:** Every agent tool invocation, hypothesis test, and evidence deposit is signed into an append-only SHA-256 Merkle chain.
-- **Least-Privilege Tooling:** Specialist agents operate under sandboxed, read-only parameterized query views with strict query execution timeouts.
-
-For vulnerability disclosure, review [`SECURITY.md`](./SECURITY.md).
-
----
-
-## Research Questions & Roadmap
-
-FraudGraph AI is governed by an empirical 24-week research agenda:
-- **RQ-01:** Does multi-agent critical investigation improve evidence precision compared to single monolithic LLM prompts?
-- **RQ-02:** Does Tabular ML + Graph Topological features + GNN attention improve PR-AUC over standalone models?
-- **RQ-03:** Does causal temporal graph windowing yield earlier detection of structuring than static graph views?
-- **RQ-04:** Do independent Critic and Evidence Verifier agents reduce hallucinated fraud justifications?
-- **RQ-05:** Does dynamic specialist routing reduce token expenditure compared to blind 36-agent execution?
-- **RQ-06:** Does conformal uncertainty calibration improve the selection of cases requiring human review?
-
-For complete development phases and sprint milestones, see [`docs/ROADMAP.md`](./docs/ROADMAP.md) and [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
+| Method | Path | Description |
+| :--- | :--- | :--- |
+| `POST` | `/api/v1/risk/score` | Real PyTorch GAT + HGB hybrid inference + `input x gradient` drivers |
+| `GET` | `/api/v1/benchmarks/leaderboard` | Real held-out temporal Elliptic metrics from `metrics.json` |
+| `GET` | `/api/v1/graphrag/status` | Live Neo4j AuraDB, SQLite, and embedding cache status |
+| `GET` | `/api/v1/graphrag/ring/{tx_id}` | Multi-hop Cypher fraud-ring traversal (`max_hops=1..4`) |
+| `POST` | `/api/v1/graphrag/typologies/search` | Hugging Face + Neo4j vector index semantic RAG search |
+| `POST` | `/api/v1/graphrag/sql/query` | Validated read-only SQLite query (`SELECT`/`WITH` only) |
+| `POST` | `/api/v1/investigations/run` | Runs live LangGraph + Gemini multi-step triage for Elliptic `tx_id`s |
+| `GET` | `/api/v1/investigations/stream/{case_id}` | Live SSE event stream of agent, tool, critic, and score updates |
+| `POST` | `/api/v1/evidence/deposit` | Deposits SHA-256 hashed proof into the evidence vault |
 
 ---
 
-## Contributing
+## Governance & Limitations
 
-Contributions are welcomed from financial intelligence researchers, graph ML engineers, and multi-agent architects.
-1. Fork the Project.
-2. Create your Feature Branch (`git checkout -b feature/GNN-Temporal-Explainer`).
-3. Commit your Changes (`git commit -m 'feat: add temporal attention visualizer'`).
-4. Push to the Branch (`git push origin feature/GNN-Temporal-Explainer`).
-5. Open a Pull Request.
+- **Human-in-the-loop only:** AegisGraph is a decision-support tool and never autonomously freezes accounts or files regulatory SARs.
+- **Scope:** Real ML, Neo4j AuraDB, vector RAG, SQLite, and LangGraph execution run on the **Elliptic Bitcoin** dataset (`tx_id`s). Legacy synthetic AMLSim demo IDs (`TR-*`) remain supported via a structural NetworkX fallback so the original workbench UI views remain navigable.
+- **Secrets & artifacts excluded:** `.env`, `Neo4j-*.txt`, raw datasets (`apps/api/data/`), and binary model weights (`*.pt`, `*.joblib`) are gitignored.
 
 ---
 
 ## License
 
-FraudGraph AI is licensed under the **Apache License, Version 2.0**. See the [`LICENSE`](./LICENSE) file for complete terms and copyright notices.
-
-```
-Copyright 2025-2026 FraudGraph AI Authors (Cansu Kalkan)
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-```
-
----
-
-<div align="center">
-  <sub>Built with engineering rigor by <b>Cansu Kalkan</b> and the FraudGraph AI Open-Source Community.</sub>
-</div>
+Licensed under the **Apache License, Version 2.0**. See [`LICENSE`](./LICENSE) for full terms and copyright notices.
