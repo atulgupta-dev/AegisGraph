@@ -197,16 +197,29 @@ export interface StreamSimulateBurstResponse {
   status: string;
 }
 
+function resolveDefaultApiBaseUrl(): string {
+  try {
+    const envUrl = (import.meta as any)?.env?.VITE_API_BASE_URL;
+    if (typeof envUrl === 'string' && envUrl.trim().length > 0) {
+      return envUrl.trim().replace(/\/$/, '');
+    }
+  } catch {
+    // Node/test environments without Vite import.meta.env
+  }
+  return '/api/v1';
+}
+
 class FraudGraphApiClient {
   private baseUrl: string;
 
-  constructor(baseUrl: string = '/api/v1') {
+  constructor(baseUrl: string = resolveDefaultApiBaseUrl()) {
     this.baseUrl = baseUrl;
   }
 
   async checkHealth(): Promise<BackendHealth | null> {
     try {
-      const res = await fetch('/health');
+      const rootUrl = this.baseUrl.replace(/\/api\/v1\/?$/, '');
+      const res = await fetch(`${rootUrl}/health`);
       if (!res.ok) return null;
       return await res.json();
     } catch {

@@ -23,7 +23,7 @@ const AppContent: React.FC = () => {
   const [selectedCaseId, setSelectedCaseId] = useState<string>('FG-8421');
   const [selectedNodeId, setSelectedNodeId] = useState<string>('node-center');
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState<boolean>(false);
-  const [selectedDataset, setSelectedDataset] = useState<string>('IBM AMLSim 500K');
+  const [selectedDataset, setSelectedDataset] = useState<string>('Elliptic++ Bitcoin');
   const [selectedTimeRange, setSelectedTimeRange] = useState<string>('Last 30 Days');
 
   // Handle global ⌘K shortcut

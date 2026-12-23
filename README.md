@@ -56,8 +56,10 @@ flowchart TD
         GNN["GraphSAGE + 4-Head GAT (PyG)"]
         HGB["Tabular HistGradientBoosting + Isotonic Calibration"]
         Grad["Input x Gradient Feature Attribution"]
-        Data --> GNN & HGB
-        GNN & HGB --> Grad
+        Data --> GNN
+        Data --> HGB
+        GNN --> Grad
+        HGB --> Grad
     end
 
     subgraph GRAG["2. GraphRAG & Analytics Stores"]
@@ -67,14 +69,24 @@ flowchart TD
     end
 
     subgraph Agent["3. LangGraph Multi-Step Triage Agent"]
-        Sup["A-01 Supervisor"] --> Inv["Investigator (Gemini Tool Calling)"]
-        Inv <--> Tools["Live Tools: GNN / Cypher / SQL / Vector RAG"]
-        Inv --> Critic["E-26 Risk Critic & E-25 Evidence Verifier"]
-        Critic --> Rep["F-31 Composer -> SHA-256 Evidence Vault"]
+        Sup["A-01 Supervisor"]
+        Inv["Investigator (Gemini Tool Calling)"]
+        Tools["Live Tools: GNN / Cypher / SQL / Vector RAG"]
+        Critic["E-26 Risk Critic & E-25 Evidence Verifier"]
+        Rep["F-31 Composer -> SHA-256 Evidence Vault"]
+        Sup --> Inv
+        Inv <--> Tools
+        Inv --> Critic
+        Critic --> Rep
     end
 
-    API --> ML & GRAG & Agent
-    Tools --> ML & GRAG
+    API --> Data
+    API --> Neo
+    API --> Sup
+    Tools --> Grad
+    Tools --> Neo
+    Tools --> Vec
+    Tools --> SQL
 ```
 
 ---
