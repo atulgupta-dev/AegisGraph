@@ -1,0 +1,12 @@
+.env
+.env.*
+Neo4j-*.txt
+apps/api/.venv
+apps/api/data
+apps/api/models/*.pt
+apps/api/models/*.joblib
+node_modules
+dist
+.git
+.pytest_cache
+e2e

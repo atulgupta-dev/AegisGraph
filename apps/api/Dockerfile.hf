@@ -1,0 +1,43 @@
+# AegisGraph Backend — Hugging Face Spaces Docker (CPU Basic, 16 GB RAM free)
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install base API deps
+COPY requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir -r requirements.txt
+
+# Install lightweight CPU PyTorch + Graph ML + GraphRAG + LangGraph stack
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu \
+    && pip install --no-cache-dir \
+       torch-geometric \
+       scikit-learn \
+       pandas \
+       joblib \
+       neo4j \
+       sentence-transformers \
+       langgraph \
+       langchain-core \
+       langchain-google-genai \
+       certifi
+
+# Copy backend source
+COPY . .
+
+# Create non-root user expected by Hugging Face Spaces
+RUN useradd -m -u 1000 user && chown -R user:user /app
+USER user
+ENV HOME=/home/user \
+    PATH=/home/user/.local/bin:$PATH \
+    PYTHONPATH=/app \
+    PORT=7860
+
+EXPOSE 7860
+
+CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT:-7860}"]
