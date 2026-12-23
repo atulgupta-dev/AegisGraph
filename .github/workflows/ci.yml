@@ -1,4 +1,4 @@
-name: FraudGraph AI CI/CD Suite
+name: AegisGraph CI/CD Suite
 
 on:
   push:

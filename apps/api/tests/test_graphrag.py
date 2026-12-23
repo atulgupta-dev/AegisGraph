@@ -6,7 +6,10 @@ from fastapi.testclient import TestClient
 
 from src.main import app
 
-SAMPLES_PATH = Path(__file__).resolve().parent.parent / "models" / "sample_test_txs.json"
+API_DIR = Path(__file__).resolve().parent.parent
+SAMPLES_PATH = API_DIR / "models" / "sample_test_txs.json"
+DB_PATH = API_DIR / "data" / "fraudgraph.db"
+TYPOLOGY_CACHE_PATH = API_DIR / "data" / "typology_embeddings.json"
 
 
 @pytest.fixture
@@ -14,7 +17,29 @@ def client():
     return TestClient(app)
 
 
-def test_graphrag_status(client):
+def test_graphrag_status_endpoint_always_responds(client):
+    res = client.get("/api/v1/graphrag/status")
+    assert res.status_code == 200
+    data = res.json()
+    assert "sqlite_ready" in data
+    assert "neo4j_configured" in data
+    assert "embedding_model" in data
+
+
+def test_sql_blocks_mutating_statements(client):
+    bad_res = client.post(
+        "/api/v1/graphrag/sql/query",
+        json={"sql": "DROP TABLE transactions"},
+    )
+    assert bad_res.status_code == 200
+    assert bad_res.json()["ok"] is False
+
+
+@pytest.mark.skipif(
+    not (DB_PATH.exists() and TYPOLOGY_CACHE_PATH.exists()),
+    reason="Local SQLite store / typology cache not seeded in CI",
+)
+def test_graphrag_status_seeded(client):
     res = client.get("/api/v1/graphrag/status")
     assert res.status_code == 200
     data = res.json()
@@ -26,7 +51,8 @@ def test_graphrag_status(client):
         assert data["neo4j_counts"]["typologies"] == 6
 
 
-def test_sql_readonly_and_guardrails(client):
+@pytest.mark.skipif(not DB_PATH.exists(), reason="Local SQLite store not seeded in CI")
+def test_sql_readonly_query_seeded(client):
     schema = client.get("/api/v1/graphrag/sql/schema")
     assert schema.status_code == 200
     assert "transactions" in schema.json()["schema"]
@@ -42,16 +68,11 @@ def test_sql_readonly_and_guardrails(client):
     assert body["ok"] is True
     assert body["row_count"] >= 6
 
-    # Verify mutating SQL is strictly blocked
-    bad_res = client.post(
-        "/api/v1/graphrag/sql/query",
-        json={"sql": "DROP TABLE transactions"},
-    )
-    assert bad_res.status_code == 200
-    assert bad_res.json()["ok"] is False
 
-
-@pytest.mark.skipif(not SAMPLES_PATH.exists(), reason="sample_test_txs.json missing")
+@pytest.mark.skipif(
+    not (SAMPLES_PATH.exists() and DB_PATH.exists() and TYPOLOGY_CACHE_PATH.exists()),
+    reason="Local GraphRAG stores not seeded in CI",
+)
 def test_fraud_ring_and_vector_rag(client):
     samples = json.loads(SAMPLES_PATH.read_text(encoding="utf-8"))
     tx_id = samples["top_flagged_test_txs"][0]["tx_id"]

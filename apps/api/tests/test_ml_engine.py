@@ -4,7 +4,10 @@ from pathlib import Path
 import pytest
 from src.core.ml_engine import RiskMLEngine
 
-SAMPLES_PATH = Path(__file__).resolve().parent.parent / "models" / "sample_test_txs.json"
+API_DIR = Path(__file__).resolve().parent.parent
+SAMPLES_PATH = API_DIR / "models" / "sample_test_txs.json"
+GAT_CKPT_PATH = API_DIR / "models" / "gat_elliptic.pt"
+ELLIPTIC_RAW_PATH = API_DIR / "data" / "elliptic" / "raw" / "elliptic_txs_features.csv"
 
 
 @pytest.fixture
@@ -30,7 +33,10 @@ def test_calibrated_risk_score(ml_engine):
     assert len(res["risk_signals"]) >= 3
 
 
-@pytest.mark.skipif(not SAMPLES_PATH.exists(), reason="Trained Elliptic sample_test_txs.json not present")
+@pytest.mark.skipif(
+    not (SAMPLES_PATH.exists() and GAT_CKPT_PATH.exists() and ELLIPTIC_RAW_PATH.exists()),
+    reason="Local Elliptic dataset or trained GNN checkpoint not present in CI",
+)
 def test_real_elliptic_gnn_inference(ml_engine):
     samples = json.loads(SAMPLES_PATH.read_text(encoding="utf-8"))
     flagged_tx = samples["top_flagged_test_txs"][0]["tx_id"]
