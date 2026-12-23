@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: aegisgraph-api
+    runtime: python
+    plan: free
+    rootDir: apps/api
+    buildCommand: pip install --upgrade pip && pip install -r requirements.render.txt
+    startCommand: uvicorn src.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: PYTHONPATH
+        value: "."
+      - key: NEO4J_URI
+        sync: false
+      - key: NEO4J_USER
+        sync: false
+      - key: NEO4J_PASSWORD
+        sync: false
+      - key: NEO4J_DATABASE
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
