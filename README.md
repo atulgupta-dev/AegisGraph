@@ -182,7 +182,12 @@ python -m venv apps/api/.venv
 source apps/api/.venv/bin/activate        # Windows PowerShell: .\apps\api\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
 pip install -r apps/api/requirements.txt
-pip install torch --index-url https://download.pytorch.org/whl/cu124
+
+# PyTorch: default (macOS / Apple Silicon / CPU)
+pip install torch
+# Optional (NVIDIA CUDA 12.4 GPU on Linux/Windows):
+# pip install torch --index-url https://download.pytorch.org/whl/cu124
+
 pip install torch-geometric scikit-learn pandas numpy joblib neo4j sentence-transformers python-dotenv langgraph langchain-core langchain-google-genai
 
 # Frontend
