@@ -11,11 +11,23 @@
 [![LangGraph](https://img.shields.io/badge/LangGraph-Multi--Agent-1C3C3C)](https://www.langchain.com/langgraph)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![React 18](https://img.shields.io/badge/React-18.3_&_Cytoscape-61DAFB?logo=react&logoColor=black)](https://reactjs.org/)
-[![Tests](https://img.shields.io/badge/Tests-62%2F62_Passing-10B981)](./apps/api/tests)
+[![Tests](https://img.shields.io/badge/Tests-64%2F64_Passing-10B981)](./apps/api/tests)
 
 **An end-to-end financial crime intelligence system combining temporal Graph Neural Networks (PyTorch Geometric), Neo4j AuraDB GraphRAG, Hugging Face semantic embeddings, read-only SQL analytics, and a LangGraph multi-step triage agent with adversarial critic verification.**
 
-[Architecture](#architecture) · [Verified Benchmarks](#verified-benchmarks) · [Quick Start](#quick-start) · [Live Agent Example](#live-agent-triage-example) · [API Endpoints](#key-api-endpoints)
+[Live Demo](https://aegisgraph-delta.vercel.app) · [API Docs](https://aegisgraph-api-l39w.onrender.com/docs) · [Architecture](#architecture) · [Verified Benchmarks](#verified-benchmarks) · [Quick Start](#quick-start) · [Live Agent Example](#live-agent-triage-example) · [API Endpoints](#key-api-endpoints)
+
+---
+
+## Live Deployment
+
+| Service | URL | Hosting |
+| :--- | :--- | :--- |
+| **Web Workbench** | [aegisgraph-delta.vercel.app](https://aegisgraph-delta.vercel.app) | Vercel (Vite + React 18) |
+| **FastAPI Backend** | [aegisgraph-api-l39w.onrender.com](https://aegisgraph-api-l39w.onrender.com) | Render Free (lightweight API + Neo4j AuraDB + LangGraph) |
+| **OpenAPI Swagger Docs** | [aegisgraph-api-l39w.onrender.com/docs](https://aegisgraph-api-l39w.onrender.com/docs) | Render Free |
+
+> *Note:* Render Free sleeps after 15 minutes of inactivity (first request wakes in ~30–50s) and omits heavy `torch`/`sentence-transformers` packages and the local SQLite file to stay within 512 MB RAM. Full GPU GNN training, `input x gradient` attribution, and the 203K-row SQLite store run locally via the Quick Start below.
 
 </div>
 
@@ -140,7 +152,7 @@ Real end-to-end LangGraph execution on held-out test transaction **`115723284`**
 - **Agent Orchestration:** LangGraph `1.2.25`, `langchain-core`, `langchain-google-genai` (`gemini-3.5-flash-lite` / `gemini-3.5-flash`)
 - **Backend & API:** FastAPI, Uvicorn, Pydantic v2, NetworkX, Server-Sent Events (SSE)
 - **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Cytoscape.js, Lucide Icons
-- **Testing:** `pytest` (`43/43` passing), `vitest` (`19/19` passing), Playwright E2E config
+- **Testing:** `pytest` (`45/45` passing locally), `vitest` (`19/19` passing), Playwright E2E config
 
 ---
 
@@ -200,7 +212,7 @@ npm run dev
 
 ### 5. Run Tests
 ```bash
-PYTHONPATH=apps/api pytest apps/api/tests/ -v   # 43/43 passing
+PYTHONPATH=apps/api pytest apps/api/tests/ -v   # 45/45 passing locally
 npm test -- --run                               # 19/19 passing
 npm run build                                   # TypeScript + Vite production build
 ```
